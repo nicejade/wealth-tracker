@@ -11,6 +11,11 @@
   <strong>
   💰生财有迹（Wealth Tracker）是一款专注于个人资产分析的应用程序。其核心功能是：全面记录并展示用户的资产状况，帮助用户轻松了解财务现状；运用 AI 能力，结合每种资产的特性和当前环境，提供适宜的财务建议。
   </strong>
+  <br />
+  <br />
+  <strong>
+  🎉 商业版本已经上线，免费可用：<a href="https://gainmore.ai/">GainMore AI</a>
+  </strong>
 </div>
 
 <br />
@@ -40,6 +45,63 @@
 </div>
 
 <br />
+
+## 商业版本：GainMore AI
+
+生财有迹的商业版本 **[GainMore AI](https://gainmore.ai/)** 已经上线，现在就可以免费使用。开源版本仍可在本仓库自行部署；希望打开浏览器就能开始的朋友，可以直接前往 [gainmore.ai](https://gainmore.ai/)。
+
+它延续了您在生财有迹里已经熟悉的方式：记下账户余额，看见净值与配置如何变化，写下理财过程中的见解，并为重要的财务目标留下进度。在此之上，GainMore 把资产与周期性支出放进同一个私密工作区，依照确定的规则指出下一步值得做的事，并在您主动询问时，依据您自己的记录给出 AI 洞察。
+
+GainMore 不连接银行，不投放广告，也不会替您交易、取消订阅或转移资金。记录由您维护，数据可以随时导出。建议始终只是建议。更完整的介绍见 [GainMore 官网](https://gainmore.ai/)（[中文页面](https://gainmore.ai/zh)）。
+
+<p align="center">
+  <a href="https://gainmore.ai/" target="_blank">
+    <img width="800" alt="GainMore AI" src="https://github.com/nicejade/nicejade/raw/master/icon/gainmore-showcase.svg">
+  </a>
+</p>
+
+<div align="center">
+  <a href="https://gainmore.ai/"><strong>免费使用 GainMore AI</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://app.gainmore.ai/">打开应用</a>
+  &nbsp;·&nbsp;
+  <a href="https://gainmore.ai/zh/pricing">了解定价</a>
+</div>
+
+### 它如何陪伴您看清财富
+
+- **看清您拥有什么**：跨账户、跨币种记录余额，净值、配置和变化可以一眼读完。每次更新都会留下一份属于您的快照。
+- **看清钱花在哪里**：房租、订阅和其他周期性支出集中在一处，这个月要付多少、哪些即将续费，都有清楚的着落。
+- **看清您要去哪里**：为目标写下金额和日期，进度直接对照已经记录的余额。
+- **迈出下一步**：一次只提出一个优先行动，并写明依据。完成、推迟或忽略，都由您决定。
+- **让 AI 解释，而不是替您决定**：AI 只在您点击后运行，整理事实并标明假设与不确定之处。它不能修改您的数据，也不能代替您行动。
+
+免费版无需绑定付款方式，即可建立个人财富空间，并包含一定额度的资产记录、周期性支出、财务目标与每月 AI 积分。希望容纳更多记录、保留更长历史，或使用更深的 AI 规划时，可以按需升级。各档包含的内容以 [定价页](https://gainmore.ai/zh/pricing) 为准。
+
+### 将生财有迹的数据迁入 GainMore
+
+账户、历史记录、见解、目标与自定义货币，都可以转成 GainMore 的备份再导入。见解会作为笔记迁入。若负债仍以正数保存，转换时会改为负数，以便在净值中正确扣减。
+
+1. 在生财有迹中打开设置，使用「导出备份 (JSON)」。请导出 JSON；CSV 明细不能用于这次迁移。
+2. 使用本仓库中的 [`scripts/convert-wealth-tracker-gainmore.mjs`](scripts/convert-wealth-tracker-gainmore.mjs)，在终端执行：
+
+```bash
+node scripts/convert-wealth-tracker-gainmore.mjs wealth-tracker-backup-YYYY-MM-DD.json
+```
+
+未指定第二个参数时，脚本会在备份文件所在目录写出 `gainmore-backup-YYYY-MM-DD.json`，并打印账户、记录、笔记、目标与货币的数量。需要自行指定输出路径时：
+
+```bash
+node scripts/convert-wealth-tracker-gainmore.mjs input.json output.json
+```
+
+3. 登录 [GainMore](https://app.gainmore.ai/)，打开「设置 → 数据」，选择生成的 JSON 导入。导入前会显示即将写入的数量，请先核对再确认。导入会并入现有数据，不会删去已有内容；同类型账户里相同的字段会被覆盖。
+
+免费版目前可容纳 20 个资产账户和 1 个进行中的目标。若备份超出当前套餐额度，导入会被拒绝并给出提示；升级后用同一份文件再次导入即可。
+
+<br />
+
+---
 
 ![生财有迹 - 效果预览](https://lovejade.oss-cn-shenzhen.aliyuncs.com/WealthTracker2.png)
 
